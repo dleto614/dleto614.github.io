@@ -69,7 +69,7 @@ And this should be done before running anything else to setup the bridge.
 
 Overall, everything is pretty simple on paper, but I'm happy how clean and elegant everything turned out to be. I did have to use some interesting solutions in my shell scripts, but it was a fun learning process where I learned quite a bit.
 
-### Final Thoughts: Future Plans:
+### Final Thoughts: Future Plans
 
 Despite how simple this project looks, it really begs me to talk about something more down to earth. In a world where everyone is constantly hyping up sexy, world-ending vulnerabilities and fancy hardware, at the end of the day, the most boring and mundane stuff is usually the most devastating while also being the most overlooked. Nothing beats a simple, elegant solution because extra complexity just introduces more problems where something trivial to fix turns into an over-engineered mess.
 
