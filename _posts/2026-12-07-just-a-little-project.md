@@ -6,19 +6,19 @@ date: 2026-12-07
 
 ### Introduction:
 
-Ah the holidays. The time a lot of people believe the propaganda that it is a jolly old time when in reality it is one of the most depressing times of the year with many, many committing suicides. Please try to reach out to your depressed, emo looking nerd who probably hasn't showered in weeks and wearing same plain black hoodie. Oh and the time of getting sick.
+Ah the holidays. The time a lot of people believe the propaganda that it is a jolly old time, when in reality it is one of the most depressing times of the year with many, many committing suicides. Please try to reach out to your depressed, emo looking nerd who probably hasn't showered in weeks and wearing same plain black hoodie. Oh and the time of getting sick.
 
 This isn't a reflection of myself. I showered a day ago or two and have at least like three black hoodies that I rotate between, but I did get sick again. I love the holidays. :D
 
 Anyways, now some nerdy computer foo. I decided one day that I wanted to experiment with a bunch of projects on my Raspberry Pi 4 that focused more on packet sniffing and whatnot.
 
-I do own a packet squirell and plan on buying a Plunder Bug eventually, but there is a lot of stupid things you could do on a RPi. For one thing, the RPi4 only has a single RJ45 port which makes it useless for something like a Network Tap. Since I didn't feel like adding a USB Ethernet adapter, I decided to see if I could use something that I've only experimented with on my RPi0w, which is USB Ethernet Gadgets.
+I do own a Packet Squirrel and plan on buying a Plunder Bug eventually, but there is a lot of stupid things you could do on a RPi. For one thing, the RPi4 only has a single RJ45 port which makes it useless for something like a Network Tap. Since I didn't feel like adding a USB Ethernet adapter, I decided to see if I could use something that I've only experimented with on my RPi0w, which is USB Ethernet Gadgets.
 
 After looking around online to see how to do this myself and if it was even possible on the RPi4, I learned that the Raspberry Pi official dev team actually did something good for once and provided an [official package](https://github.com/raspberrypi/rpi-usb-gadget) to get this enabled in the kernel and other fancy jazz like setup NetworkManager profiles to be managed and several services that run in the background. (More on the services later because for this setup, they caused problems.)
 
 Since I run a Kali image on my RPi4, I just followed the manual steps in the README of the github project and got up and running in no time... which is surprising since there are always issues.
 
-Out of the box, the gadget is setup with an ICS watcher service thing which interfers when we later have to lease an ip to our bridge interface and the ICS service has to be disabled on boot so this way we don't have two competitors trying to set two different ips to the usb0 interface, but more on that later when I actually talk about how I setup the bridge and interfaces.
+Out of the box, the gadget is setup with an ICS watcher service thing which interferes when we later have to lease an ip to our bridge interface and the ICS service has to be disabled on boot so this way we don't have two competitors trying to set two different ips to the usb0 interface, but more on that later when I actually talk about how I setup the bridge and interfaces.
 
 Overall, I'm pretty happy with the end results, but it was annoyingly finnicky to figure out everything since when I fixed one thing, something else broke or it did work, but only mDNS, ARP, broadcast, etc were being seen via the tcpdump script... debugging was interesting and I gotta say, I learned a lot which is probably why I did this excersise and hopefully this blog post gets the general idea down especially my vision of why doing x. I also wrote scripts that can be applied to different scenarios and not just bound to this specific setup, but more on those later.
 
@@ -28,16 +28,16 @@ Now time to explain my thought process in a more coherent way.
 
 -----
 
-After setting up everthing properly, the general steps are basically:
+After setting up everything properly, the general steps are basically:
 
 1. Plug in RPi4 into the PC via USB.
-2. Wait for the Pi to bootup before plugging in the ethernet cable.
+2. Wait for the Pi to boot up before plugging in the ethernet cable.
 3. Connect to WiFi Hotspot to run the script to create the bridge and bridge the interfaces to said bridge. (this is optional, but my setup has a wifi hotspot and I wrote a script to set any up mostly because it is the least hassle to access the pi when headless.)
 4. Confirm bridge is functional with an ip leased to the bridge interface.
 5. Run tcpdump.
 6. ???
 
-These are the general steps. Some are optional and this can be done differently somewhat, but I set out to do what I wanted to do, which was to build a diy network tap that was simple on paper and worked for what I wanted. Also, a quick sanity check if you're doing this: make sure you're actually using a data-capable USB cable and not a charge-only cable, otherwise your PC won't even see the gadget interface show up. There are downsides to a usb ethernet gadget which is primarily lack of support on hardware since it requires a driver to be installed and loaded in the kernel. Linux and Windows both have them so for PC's, this should work. I'm not sure about other hardware like IoT and haven't been able to test on a wide range of hardware,, but there is a [Linux API](https://docs.kernel.org/6.12/driver-api/usb/gadget.html) for usb gadgets and knowning nerds, who knows?
+These are the general steps. Some are optional and this can be done differently somewhat, but I set out to do what I wanted to do, which was to build a diy network tap that was simple on paper and worked for what I wanted. Also, a quick sanity check if you're doing this: make sure you're actually using a data-capable USB cable and not a charge-only cable, otherwise your PC won't even see the gadget interface show up. There are downsides to a usb ethernet gadget which is primarily lack of support on hardware since it requires a driver to be installed and loaded in the kernel. Linux and Windows both have them so for PCs, this should work. I'm not sure about other hardware like IoT and haven't been able to test on a wide range of hardware, but there is a [Linux API](https://docs.kernel.org/6.12/driver-api/usb/gadget.html) for usb gadgets and knowing nerds, who knows?
 
 ---
 
@@ -75,6 +75,6 @@ Despite how simple this project looks, it really begs me to talk about something
 
 I do have some future plans, mostly hoping to eventually get my hands on other alternative boards that fit more specific roles, like a DIY WiFi Pineapple using one of those NanoPis, or building some of my own Flipper Zero addon boards. Unfortunately, life hasn't been going well for a while now and I've been down on my luck, which prevents me from funding many of my hardware projects. For now, I can only dream and plan ideas, which is how I came up with this one. I still haven't been able to test it properly across different scenarios or against a Windows box (I honestly don't know where my Windows laptop went), so I expect to mess around with it more at some point.
 
-Also, as of this writing, the Flipper One crowdfund just started and I'm looking forward to ordering the base model once it is officiall released. Given the form factor and the fact that it's an arm64 board with Linux support, I might be able to have a full-fledged hardware tool like my Pi and NetHunter device, just in a much cleaner package. Once I finally get my hands on one after it releases and goes through its early growing pains, I'm probably going to be a bit annoying about it because I'm rarely hyped about projects like these since they usually can't deliver on all their promises. So I'm excited, just cautious.
+Also, as of this writing, the Flipper One crowdfund just started and I'm looking forward to ordering the base model once it is officially released. Given the form factor and the fact that it's an arm64 board with Linux support, I might be able to have a full-fledged hardware tool like my Pi and NetHunter device, just in a much cleaner package. Once I finally get my hands on one after it releases and goes through its early growing pains, I'm probably going to be a bit annoying about it because I'm rarely hyped about projects like these since they usually can't deliver on all their promises. So I'm excited, just cautious.
 
 At the end of the day, even with a sick brain and a bunch of half-baked future plans, getting a janky Pi 4 tap to actually pass traffic and spit out clean captures felt way better than letting the idea sit in my head. Now I just need to find my missing Windows laptop, get over this holiday crud, and see what else I can break next or what else I build.
